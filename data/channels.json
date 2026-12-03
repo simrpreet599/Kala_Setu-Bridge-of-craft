@@ -1,0 +1,144 @@
+[
+    {
+        "name":  "Government e-Marketplace (GeM)",
+        "type":  "Government portal",
+        "categories":  [
+                           "textile",
+                           "embroidery",
+                           "pottery",
+                           "wood",
+                           "metal",
+                           "bamboo_cane",
+                           "leather",
+                           "jewellery",
+                           "painting_print",
+                           "carpet_rug"
+                       ],
+        "why":  "Government buyers purchase through GeM. Registered sellers, including artisans and self-help groups, can list products for public-sector orders.",
+        "typically_needed":  [
+                                 "Identity and business details (for example Aadhaar and PAN)",
+                                 "Bank account in the seller\u0027s name",
+                                 "Clear product photos and descriptions"
+                             ],
+        "note":  "Requirements change. Confirm the current steps and documents on the official site before applying.",
+        "url":  "https://gem.gov.in"
+    },
+    {
+        "name":  "Development Commissioner (Handicrafts)",
+        "type":  "Government office",
+        "categories":  [
+                           "textile",
+                           "embroidery",
+                           "pottery",
+                           "wood",
+                           "metal",
+                           "bamboo_cane",
+                           "leather",
+                           "jewellery",
+                           "painting_print",
+                           "carpet_rug"
+                       ],
+        "why":  "The central office for handicrafts. It runs schemes for artisans, including artisan identity cards and support for exhibitions and marketing.",
+        "typically_needed":  [
+                                 "Identity proof",
+                                 "Details of your craft and how long you have practised it",
+                                 "Contact through your nearest regional or service centre"
+                             ],
+        "note":  "Requirements change. Confirm the current steps and documents on the official site before applying.",
+        "url":  "https://handicrafts.nic.in"
+    },
+    {
+        "name":  "Amazon Karigar",
+        "type":  "Online marketplace programme",
+        "categories":  [
+                           "textile",
+                           "embroidery",
+                           "pottery",
+                           "wood",
+                           "metal",
+                           "bamboo_cane",
+                           "leather",
+                           "jewellery",
+                           "painting_print",
+                           "carpet_rug"
+                       ],
+        "why":  "Amazon\u0027s programme for artisans and weavers to sell handmade products on Amazon India.",
+        "typically_needed":  [
+                                 "Identity and bank details",
+                                 "Product photos and descriptions",
+                                 "Tax registration details where required"
+                             ],
+        "note":  "Requirements change. Confirm the current steps and documents on the official site before applying.",
+        "url":  "https://sell.amazon.in"
+    },
+    {
+        "name":  "Flipkart Samarth",
+        "type":  "Online marketplace programme",
+        "categories":  [
+                           "textile",
+                           "embroidery",
+                           "pottery",
+                           "wood",
+                           "metal",
+                           "bamboo_cane",
+                           "leather",
+                           "jewellery",
+                           "painting_print",
+                           "carpet_rug"
+                       ],
+        "why":  "Flipkart\u0027s programme to bring artisans, weavers and self-help groups onto its marketplace, usually with onboarding and cataloguing support through partner NGOs or government bodies.",
+        "typically_needed":  [
+                                 "Identity and bank details",
+                                 "Product photos and descriptions",
+                                 "Often a partner organisation (NGO, SHG or livelihood mission) to help you onboard"
+                             ],
+        "note":  "Requirements change. Confirm the current steps and documents on the official site before applying.",
+        "url":  "https://seller.flipkart.com"
+    },
+    {
+        "name":  "ONDC (Open Network for Digital Commerce)",
+        "type":  "Open network",
+        "categories":  [
+                           "textile",
+                           "embroidery",
+                           "pottery",
+                           "wood",
+                           "metal",
+                           "bamboo_cane",
+                           "leather",
+                           "jewellery",
+                           "painting_print",
+                           "carpet_rug"
+                       ],
+        "why":  "An open network that lets sellers reach buyers across several participating apps. Artisans usually join through a seller app or a support organisation.",
+        "typically_needed":  [
+                                 "Identity and bank details",
+                                 "Product photos and descriptions",
+                                 "Registration with a participating seller app"
+                             ],
+        "note":  "Requirements change. Confirm the current steps and documents on the official site before applying.",
+        "url":  "https://ondc.org"
+    },
+    {
+        "name":  "TRIFED / Tribes India",
+        "type":  "Government-backed marketplace",
+        "categories":  [
+                           "textile",
+                           "embroidery",
+                           "pottery",
+                           "wood",
+                           "metal",
+                           "bamboo_cane",
+                           "jewellery",
+                           "painting_print"
+                       ],
+        "why":  "Sells products made by tribal artisans and groups. Most relevant if you belong to a tribal community or work with a tribal cooperative.",
+        "typically_needed":  [
+                                 "Proof of tribal artisan or group membership where applicable",
+                                 "Product samples or photos",
+                                 "Identity and bank details"
+                             ],
+        "note":  "Requirements change. Confirm the current steps and documents on the official site before applying.",
+        "url":  "https://tribesindia.com"
+    }
+]

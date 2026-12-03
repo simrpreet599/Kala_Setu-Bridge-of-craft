@@ -3,7 +3,7 @@ from flask import g, current_app
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS artisans(id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT UNIQUE NOT NULL, language TEXT DEFAULT 'hi-IN',
-  state TEXT, district TEXT, craft TEXT, group_name TEXT, consent INTEGER NOT NULL DEFAULT 0, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+  state TEXT, district TEXT, craft TEXT, group_name TEXT, consent INTEGER NOT NULL DEFAULT 0, pin_hash TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS products(id INTEGER PRIMARY KEY, artisan_id INTEGER NOT NULL, title_en TEXT, title_hi TEXT, desc_en TEXT, desc_hi TEXT,
   category TEXT, item TEXT, material TEXT, color TEXT, technique TEXT, dimensions TEXT, original_image TEXT, enhanced_image TEXT, metrics_json TEXT,
   price_low REAL, price_high REAL, price_set REAL, price_label TEXT, price_confidence TEXT, status TEXT DEFAULT 'published',
@@ -35,5 +35,7 @@ def init_db(path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     con = sqlite3.connect(path)
     con.executescript(SCHEMA)
+    if "pin_hash" not in {r[1] for r in con.execute("PRAGMA table_info(artisans)")}:   # database made before PIN sign-in existed
+        con.execute("ALTER TABLE artisans ADD COLUMN pin_hash TEXT")
     con.commit()
     con.close()

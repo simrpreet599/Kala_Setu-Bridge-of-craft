@@ -1,9 +1,24 @@
+{%- macro nl(href, label) %}<a href="{{ href }}"{% if request.path == href %} class="on" aria-current="page"{% endif %}>{{ label }}</a>{% endmacro -%}
+{%- set pt %}{% block title %}{% endblock %}{% endset -%}
 <!doctype html><html lang="{{ 'hi' if ui=='hi' else 'en' }}"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}KalaSetu{% endblock %} · KalaSetu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FFFBF4">
+<title>{{ (pt|trim ~ ' · ') if pt|trim }}KalaSetu</title>
+<meta name="description" content="KalaSetu helps artisans create a bilingual catalogue, set a fair price and reach buyers.">
+{% block meta %}<meta property="og:site_name" content="KalaSetu"><meta property="og:type" content="website"><meta property="og:title" content="KalaSetu · {{ T.tagline }}"><meta property="og:description" content="Speak about your product in your language. KalaSetu cleans the photo, writes a Hindi + English listing and suggests a fair price.">{% endblock %}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230F5C63'/%3E%3Cpath d='M6 22h20M8 22c0-6 3.6-10 8-10s8 4 8 10M12 22v-4M16 22v-6M20 22v-4' fill='none' stroke='%23FAF6EE' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@500;600&display=swap">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
-<header><div class="bar"><a class="brand" href="/">Kala<span>Setu</span> <small style="font-weight:400;font-size:.7rem;opacity:.8">कलासेतु</small></a>
-<nav>{% if me %}<a href="/products/new">{{ T.add }}</a><a href="/products">{{ T.mine }}</a><a href="/buyers">{{ T.buyers }}</a><a href="/enquiries">{{ T.enq }}</a><a href="/channels">{{ T.channels }}</a><a href="/logout">{{ T.logout }}</a>{% else %}<a href="/channels">{{ T.channels }}</a><a href="/buyers/register">For buyers</a>{% endif %}
-<a href="/ui/{{ 'hi' if ui=='en' else 'en' }}">{{ 'हिन्दी' if ui=='en' else 'English' }}</a></nav></div><div class="border"></div></header>
-<main>{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}{% block body %}{% endblock %}</main>
+<header class="site"><div class="bar"><a class="brand" href="/" aria-label="KalaSetu home">
+<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0F5C63"/><path d="M6 22h20M8 22c0-6 3.6-10 8-10s8 4 8 10M12 22v-4M16 22v-6M20 22v-4" fill="none" stroke="#FAF6EE" stroke-width="2" stroke-linecap="round"/></svg>
+<span class="bn">Kala<b>Setu</b></span><small lang="hi">कलासेतु</small></a>
+<nav aria-label="Main">{% if me %}{{ nl('/products/new', T.add) }}{{ nl('/products', T.mine) }}{{ nl('/buyers', T.buyers) }}{{ nl('/enquiries', T.enq) }}{{ nl('/channels', T.channels) }}<a class="quiet" href="/logout">{{ T.logout }}</a>{% else %}{{ nl('/channels', T.channels) }}{{ nl('/buyers/register', 'For buyers') }}{% endif %}</nav>
+<a class="lang" href="/ui/{{ 'hi' if ui=='en' else 'en' }}">{{ 'हिन्दी' if ui=='en' else 'English' }}</a></div></header>
+<main>{% for m in get_flashed_messages() %}<div class="flash" role="status">{{ m }}</div>{% endfor %}{% block body %}{% endblock %}</main>
 <footer>KalaSetu prototype · Suggested prices are guidance, not verified market prices · Demo data is labelled DEMO.</footer>
+<script>/* count numbers up from 0 once, when they scroll into view; skipped if the visitor prefers reduced motion */
+(function(){var els=document.querySelectorAll('[data-count]');if(!els.length||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+var run=function(el){var end=parseFloat(el.dataset.count),dec=(el.dataset.count.split('.')[1]||'').length,t0=null;if(!isFinite(end)||end===0)return;
+var step=function(t){t0=t0||t;var k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=(end*e).toFixed(dec);if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);};
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){run(x.target);io.unobserve(x.target);}});});els.forEach(function(el){io.observe(el);});})();</script>
 {% block script %}{% endblock %}</body></html>

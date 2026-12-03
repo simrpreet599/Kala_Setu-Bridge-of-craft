@@ -1,12 +1,20 @@
 {% extends "base.html" %}{% block body %}
-<div class="card" style="background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;border:0">
-<h1 style="color:#fff">{{ T.tagline }}</h1><p>Speak about your product in your language. KalaSetu cleans the photo, writes a Hindi + English listing, suggests a fair price and shows who may buy.</p></div>
-<div class="grid g2"><form class="card" method="post" action="/register"><h2>Register (free)</h2>
-<label>Name</label><input name="name" required><label>Mobile number</label><input name="phone" inputmode="numeric" maxlength="14" required>
-<label>State</label><select name="state">{% for s in states %}<option>{{ s }}</option>{% endfor %}</select>
-<label>District / village</label><input name="district"><label>Your craft</label><select name="craft">{% for k,v in CATS.items() %}<option value="{{ k }}">{{ v.en }}</option>{% endfor %}</select>
-<label>Cooperative / SHG / NGO (optional)</label><input name="group_name"><label>Speaking language</label><select name="language">{% for k,v in langs.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
-<label style="font-weight:400"><input type="checkbox" name="consent" value="1" style="width:auto"> I agree that my name, craft and location may appear on my public catalogue. My phone number stays private.</label><br>
+<section class="hero"><span class="eyebrow">{{ 'शिल्पकारों के लिए' if ui=='hi' else 'For India’s artisans' }}</span>
+<h1>{{ T.tagline }}</h1>
+<p class="lead">Speak about your product in your language. KalaSetu cleans the photo, writes a Hindi + English listing, suggests a fair price and shows who may buy.</p>
+<ol class="flow"><li>{{ 'फ़ोटो' if ui=='hi' else 'Photo' }}</li><li>{{ 'बोलकर बताएँ' if ui=='hi' else 'Speak' }}</li><li>{{ 'दाम' if ui=='hi' else 'Price' }}</li><li>{{ 'शेयर करें' if ui=='hi' else 'Share' }}</li></ol></section>
+<div class="grid g2 auth"><form class="card" method="post" action="/register"><h2>Register (free)</h2>
+<label for="r_name">Name</label><input id="r_name" name="name" autocomplete="name" value="{{ form.get('name', '') }}" required>
+<label for="r_phone">Mobile number</label><input id="r_phone" name="phone" inputmode="numeric" autocomplete="tel" maxlength="14" value="{{ form.get('phone', '') }}" required>
+<label for="r_pin">Choose a PIN (4 to 6 digits)</label><input id="r_pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" autocomplete="new-password" required>
+<label for="r_state">State</label><select id="r_state" name="state">{% for s in states %}<option{% if s == form.get('state') %} selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+<label for="r_district">District / village</label><input id="r_district" name="district" value="{{ form.get('district', '') }}">
+<label for="r_craft">Your craft</label><select id="r_craft" name="craft">{% for k,v in CATS.items() %}<option value="{{ k }}"{% if k == form.get('craft') %} selected{% endif %}>{{ v.en }}</option>{% endfor %}</select>
+<label for="r_group">Cooperative / SHG / NGO (optional)</label><input id="r_group" name="group_name" value="{{ form.get('group_name', '') }}">
+<label for="r_lang">Speaking language</label><select id="r_lang" name="language">{% for k,v in langs.items() %}<option value="{{ k }}"{% if k == form.get('language') %} selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+<label style="font-weight:400;margin-top:16px"><input type="checkbox" name="consent" value="1"> I agree that my name, craft and location may appear on my public catalogue. My phone number stays private.</label><br>
 <button class="btn big">Register</button></form>
-<form class="card" method="post" action="/login"><h2>Sign in</h2><label>Mobile number</label><input name="phone" inputmode="numeric" required><br><button class="btn teal">Sign in</button>
-<p class="muted">Prototype note: sign-in uses the phone number only. A production version needs OTP verification.</p></form></div>{% endblock %}
+<form class="card" method="post" action="/login"><h2>Sign in</h2><label for="l_phone">Mobile number</label><input id="l_phone" name="phone" inputmode="numeric" autocomplete="tel" required>
+<label for="l_pin">PIN</label><input id="l_pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" autocomplete="current-password" required><br>
+<button class="btn teal">Sign in</button>
+<p class="muted" style="margin-top:16px">Forgot your PIN, or registered before PINs were added? Ask the KalaSetu team to set a new one. Prototype note: a production version should also verify your number by OTP.</p></form></div>{% endblock %}

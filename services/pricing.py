@@ -8,6 +8,7 @@ IMPORTANT distinction used everywhere in the product:
 No comparable data ships as real: seed data is flagged `is_demo` and shown as demo.
 """
 from __future__ import annotations
+import math
 import statistics
 
 DEFAULTS = {"labour_rate": 100.0, "overhead_pct": 10.0, "margin_pct": 20.0, "wholesale_discount_pct": 30.0}
@@ -27,8 +28,12 @@ def suggest(material_cost: float, labour_hours: float, comps: list[dict], **opts
     floor = direct * (1 + o["overhead_pct"] / 100)
     target = floor * (1 + o["margin_pct"] / 100)
 
-    prices = [c["price"] for c in comps if c.get("price")]
-    verified = [c for c in comps if c.get("verified") and not c.get("is_demo")]
+    # Only human-verified rows and clearly labelled DEMO rows may influence a price. Unverified user entries never do,
+    # so nobody can drag a suggestion up or down by adding rows. Rows with a missing/NaN/non-positive price are ignored.
+    usable = [c for c in comps if (c.get("verified") or c.get("is_demo"))
+              and isinstance(c.get("price"), (int, float)) and math.isfinite(c["price"]) and c["price"] > 0]
+    prices = [c["price"] for c in usable]
+    verified = [c for c in usable if c.get("verified") and not c.get("is_demo")]
     notes, band = [], None
     if prices:
         band = {"low": round(_pct(prices, .25)), "median": round(statistics.median(prices)), "high": round(_pct(prices, .75)), "n": len(prices)}
@@ -47,7 +52,7 @@ def suggest(material_cost: float, labour_hours: float, comps: list[dict], **opts
         notes.append("No comparable listings available yet, so this is a cost-plus estimate only.")
     if not verified:
         notes.append("No verified market prices were used. Treat this as a suggestion, not a market price.")
-    if any(c.get("is_demo") for c in comps):
+    if any(c.get("is_demo") for c in usable):
         notes.append("Some comparables are DEMO data included for demonstration only.")
     return {"label": "Suggested price (not a verified market price)", "confidence": conf,
             "cost_floor": round(floor), "labour_cost": round(labour), "direct_cost": round(direct),

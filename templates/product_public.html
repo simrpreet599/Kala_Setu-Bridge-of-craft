@@ -1,4 +1,6 @@
-{% extends "base.html" %}{% block title %}{{ p.title_en }}{% endblock %}{% block body %}
+{% extends "base.html" %}{% block title %}{{ p.title_en }}{% endblock %}
+{% block meta %}<meta property="og:site_name" content="KalaSetu"><meta property="og:type" content="product"><meta property="og:title" content="{{ p.title_en }}"><meta property="og:description" content="{{ (p.desc_en or '')[:160] }}">{% if p.enhanced_image %}<meta property="og:image" content="{{ request.url_root }}uploads/{{ p.enhanced_image }}">{% endif %}{% endblock %}
+{% block body %}
 <div class="grid g2"><div>{% if p.enhanced_image %}<img class="thumb" src="/uploads/{{ p.enhanced_image }}" alt="{{ p.title_en }}">{% endif %}</div>
 <div><h1>{{ p.title_en }}</h1><p class="muted">{{ p.title_hi }}</p><div class="stat">{{ p.price_set|inr }}</div>
 <p class="muted">Price set by the artisan{% if p.price_label %} (guided by a suggestion, not a verified market price){% endif %}.</p>

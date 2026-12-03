@@ -14,11 +14,21 @@ import numpy as np
 from PIL import Image, ImageOps
 
 CANVAS = 1600
+# A tiny PNG/WebP can describe a huge picture; decoding it needs width*height*~4 bytes of RAM
+# (plus copies). JPEGs are decoded at reduced size via draft(), so they can be larger.
+MAX_PIXELS_JPEG = 150_000_000
+MAX_PIXELS_OTHER = 16_000_000   # ~4000x4000; keeps peak RAM well under a 512 MB instance
 BG_COLORS = {"white": (255, 255, 255), "ivory": (250, 246, 238)}
 
 
 def load_image(path: str, max_side: int = 2000) -> np.ndarray:
-    img = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+    img = Image.open(path)
+    # A tiny PNG can describe a huge picture and fill the server's memory when decoded. JPEGs are decoded at reduced size (draft), so they can be bigger.
+    if img.width * img.height > (MAX_PIXELS_JPEG if img.format == "JPEG" else MAX_PIXELS_OTHER):
+        raise ValueError("image has too many pixels")
+    if img.format == "JPEG":
+        img.draft("RGB", (max_side, max_side))      # JPEG can be decoded at 1/2, 1/4 or 1/8 size, so a 48 MP phone photo never fills memory
+    img = ImageOps.exif_transpose(img).convert("RGB")
     img.thumbnail((max_side, max_side), Image.LANCZOS)
     return cv2.cvtColor(np.array(img), cv2.COLOR_RGB2BGR)
 

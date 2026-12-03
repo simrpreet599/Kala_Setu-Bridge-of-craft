@@ -1,15 +1,15 @@
 {% extends "base.html" %}{% block title %}Add product{% endblock %}{% block body %}
 <h1>{{ T.add }}</h1><div class="steps" id="steps"><i class="on"></i><i></i><i></i><i></i></div>
 
-<section class="card" id="s1"><h2>1 · Photo 📷</h2><p class="muted">Place the product on a plain cloth or wall, near a window. One product per photo.</p>
+<section class="card" id="s1"><h2>1 · Photo</h2><p class="muted">Place the product on a plain cloth or wall, near a window. One product per photo.</p>
 <input type="file" id="photo" accept="image/*" capture="environment"><label>Background</label>
 <select id="bg"><option value="white">White (marketplace standard)</option><option value="ivory">Ivory</option></select><br>
-<button class="btn teal" id="btnEnh">✨ Improve photo</button><div id="enhOut" class="hide"><div class="compare"><div><b>Before</b><img id="imgBefore"></div><div><b>After</b><img id="imgAfter"></div></div>
+<button class="btn teal" id="btnEnh">Improve photo</button><div id="enhOut" class="hide"><div class="compare"><div><b>Before</b><img id="imgBefore"></div><div><b>After</b><img id="imgAfter"></div></div>
 <div id="enhWarn"></div><p class="muted" id="enhMetrics"></p></div><br><button class="btn" id="to2" disabled>Next →</button> <button class="btn ghost" id="skip1">Skip photo</button></section>
 
-<section class="card hide" id="s2"><h2>2 · Describe 🎤</h2><p class="muted">Press the mic and tell us: what it is, material, colour, size, material cost, days of work, your price. Works best in Chrome. You can also type.</p>
+<section class="card hide" id="s2"><h2>2 · Describe</h2><p class="muted">Press the mic and tell us: what it is, material, colour, size, material cost, days of work, your price. Works best in Chrome. You can also type.</p>
 <label>Language</label><select id="lang">{% for k,v in langs.items() %}<option value="{{ k }}" {{ 'selected' if k==me.language }}>{{ v }}</option>{% endfor %}</select>
-<div class="row" style="margin:10px 0"><button class="big-mic" id="mic" type="button" aria-label="Speak">🎤</button><span class="muted" id="micMsg">Tap to speak</span></div>
+<div class="row" style="margin:10px 0"><button class="big-mic" id="mic" type="button" aria-label="Speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><span class="muted" id="micMsg">Tap to speak</span></div>
 <textarea id="speech" placeholder="e.g. यह लाल सूती साड़ी है, हथकरघे पर बनी, 6 मीटर, धागे की लागत 800 रुपये, 5 दिन लगे"></textarea>
 <label>Story / special detail (optional)</label><input id="story" placeholder="e.g. Natural dyes used; design from my grandmother's pattern"><br>
 <button class="btn teal" id="btnCat">Create listing</button>
@@ -32,6 +32,6 @@
 <div><div class="muted">Wholesale (B2B)</div><b id="pWhole"></b></div><div><span class="pill warn" id="pConf"></span></div></div><div id="pNotes"></div></div>
 <label>Your selling price (₹) — you decide</label><input id="p_final" type="number" min="1"><br><button class="btn" id="to4">Next →</button></div></section>
 
-<section class="card hide" id="s4"><h2>4 · Publish 🚀</h2><div id="summary"></div><button class="btn big" id="btnPub">Publish listing</button><p class="muted" id="pubMsg"></p></section>
+<section class="card hide" id="s4"><h2>4 · Publish</h2><div id="summary"></div><button class="btn big" id="btnPub">Publish listing</button><p class="muted" id="pubMsg"></p></section>
 {% endblock %}
 {% block script %}<script src="{{ url_for('static', filename='app.js') }}"></script>{% endblock %}
