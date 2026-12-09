@@ -1,4 +1,6 @@
-# Render Blueprint (optional). Free plan: data is NOT persistent (resets on redeploy/restart).
+# Render Blueprint (optional).
+# FREE PLAN: the disk is NOT persistent, so the database and uploaded photos reset on every redeploy/restart.
+# To keep data: change `plan` to `starter`, then uncomment the `disk` block and the DATA_DIR variable below.
 services:
   - type: web
     name: kalasetu
@@ -7,10 +9,18 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn wsgi:app --workers 1 --timeout 120 --bind 0.0.0.0:$PORT
     healthCheckPath: /
+    # disk:
+    #   name: kalasetu-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.3
       - key: SECRET_KEY
         generateValue: true
+      - key: KALASETU_ADMIN_KEY       # you choose this value in the Render dashboard; it unlocks the /admin/... routes
+        sync: false
       - key: SEED_DEMO
         value: "1"
+      # - key: DATA_DIR
+      #   value: /var/data
